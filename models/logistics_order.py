@@ -12,9 +12,9 @@ class WbLogisticsOrder(models.Model):
                        default=lambda self: _('New'), tracking=True)
     vehicle_type_id = fields.Many2one('wb.logistics.vehicle.type', string='Vehicle Type', required=True,
                                       tracking=True, ondelete='restrict')
-    vehicle_id = fields.Many2one('fleet.vehicle', string='Fleet Vehicle', ondelete='set null')
+    vehicle_name = fields.Char(string='Vehicle Name', required=True, tracking=True)
     plate_no = fields.Char(string='Plate Number', required=True, tracking=True)
-    tag_ids = fields.Many2many('fleet.vehicle.tag', string='Tags')
+    tag_ids = fields.Many2many('wb.logistics.order.tag', string='Tags')
     destination_from = fields.Char(string='From', required=True, tracking=True)
     destination_to = fields.Char(string='To', required=True, tracking=True)
     tr_reference = fields.Char(string='TR Reference', tracking=True)
@@ -31,20 +31,6 @@ class WbLogisticsOrder(models.Model):
             if vals.get('name', _('New')) == _('New'):
                 vals['name'] = self.env['ir.sequence'].next_by_code('wb.logistics.order') or _('New')
         return super().create(vals_list)
-
-    @api.onchange('vehicle_id')
-    def _onchange_vehicle_id(self):
-        for order in self:
-            if order.vehicle_id:
-                order.plate_no = order.vehicle_id.license_plate
-                order.tag_ids = order.vehicle_id.tag_ids
-
-    @api.onchange('tag_ids')
-    def _onchange_tag_ids(self):
-        for order in self:
-            if order.vehicle_id and order.tag_ids and not (order.vehicle_id.tag_ids & order.tag_ids):
-                order.vehicle_id = False
-                order.plate_no = False
 
     @api.depends('check_in', 'check_out')
     def _compute_time_out_hours(self):

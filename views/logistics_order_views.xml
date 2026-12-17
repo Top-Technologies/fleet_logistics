@@ -7,7 +7,7 @@
       <list string="Fleet Logistics Orders">
         <field name="name"/>
         <field name="vehicle_type_id"/>
-        <field name="vehicle_id" domain="[('tag_ids', 'in', tag_ids)]"/>
+        <field name="vehicle_name"/>
         <field name="plate_no"/>
         <field name="tag_ids" widget="many2many_tags" optional="show"/>
         <field name="destination_from"/>
@@ -33,9 +33,9 @@
           <group>
             <group string="Vehicle and Driver">
               <field name="vehicle_type_id" options="{'no_create': False, 'no_create_edit': False}"/>
-              <field name="vehicle_id" domain="[('tag_ids', 'in', tag_ids)]"/>
+              <field name="vehicle_name"/>
               <field name="plate_no"/>
-              <field name="tag_ids" widget="many2many_tags" options="{'color_field': 'color'}"/>
+              <field name="tag_ids" widget="many2many_tags" options="{'no_create': False, 'no_create_edit': False}"/>
               <field name="driver_id" options="{'no_open': True}"/>
             </group>
             <group string="Route and Timing">

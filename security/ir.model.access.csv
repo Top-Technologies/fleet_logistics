@@ -6,3 +6,4 @@ access_wb_logistics_technician_user,wb.logistics.technician user,model_wb_logist
 access_wb_logistics_order_user,wb.logistics.order user,model_wb_logistics_order,base.group_user,1,1,1,1
 access_wb_logistics_vehicle_type_user,wb.logistics.vehicle.type user,model_wb_logistics_vehicle_type,base.group_user,1,1,1,1
 access_wb_logistics_daily_line_user,wb.logistics.daily.line user,model_wb_logistics_daily_line,base.group_user,1,1,1,1
+access_wb_logistics_order_tag_user,wb.logistics.order.tag user,model_wb_logistics_order_tag,base.group_user,1,1,1,1
