@@ -23,8 +23,9 @@ class WbLogisticsRecord(models.Model):
     company_name = fields.Char(string='Transport Company / Supplier')
     driver_id = fields.Many2one('wb.logistics.driver', string='Driver Name', tracking=True, ondelete='restrict')
     driver_name = fields.Char(related='driver_id.name', store=True, string='Driver Name', readonly=True)
-    vehicle_id = fields.Many2one('fleet.vehicle', string='Fleet Vehicle', ondelete='set null', tracking=True)
-    plate_no = fields.Char(string='Plate Number', tracking=True, help='Use this if the vehicle is not yet registered in Fleet.')
+    vehicle_name = fields.Char(string='Fleet Vehicle', tracking=True,
+                               help='Enter the vehicle name manually; this field is not linked to Fleet.')
+    plate_no = fields.Char(string='Plate Number', tracking=True, help='Enter the plate number manually.')
     region = fields.Selection(REGION_SELECTION, required=True, tracking=True, index=True)
     vehicle_type = fields.Selection(VEHICLE_TYPE_SELECTION, required=True, default='fsr', tracking=True)
     project = fields.Char(string='Project', tracking=True)
@@ -54,14 +55,6 @@ class WbLogisticsRecord(models.Model):
     total_payment = fields.Monetary(string='Total Payment', compute='_compute_total_payment', store=True, currency_field='currency_id')
     remark = fields.Text(string='Remark')
     rate_found = fields.Boolean(string='Rate Found', compute='_compute_rate_found', store=True)
-
-    @api.onchange('vehicle_id')
-    def _onchange_vehicle_id(self):
-        for rec in self:
-            if rec.vehicle_id:
-                rec.plate_no = rec.vehicle_id.license_plate
-                # Vehicle type is intentionally not guessed from the vehicle model name.
-                # Choose it explicitly so the rate lookup uses the correct category.
 
     @api.onchange('date_start', 'date_end')
     def _onchange_dates_set_working_days(self):

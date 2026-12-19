@@ -24,7 +24,7 @@ class WbLogisticsReportController(http.Controller):
         columns = [
             ('payment_period', 'Payment Period'), ('name', 'No'),
             ('company_name', 'Transport Company / Supplier'), ('driver_name', 'Driver Name'),
-            ('vehicle_id', 'Fleet Vehicle'), ('plate_no', 'Plate Number'), ('region', 'Region'), ('technician', 'Technician'),
+            ('vehicle_name', 'Fleet Vehicle'), ('plate_no', 'Plate Number'), ('region', 'Region'), ('technician', 'Technician'),
             ('vehicle_type', 'Vehicle Type'), ('project', 'Project'),
             ('date_start', 'Starting Date'), ('date_end', 'To Date'),
             ('working_days', 'Working Days'), ('working_days_reason', 'Reason for Working Date Change'),
@@ -59,8 +59,6 @@ class WbLogisticsReportController(http.Controller):
                     sheet.write(row, col, labels.get(value, value or ''))
                 elif field_name == 'currency_id':
                     sheet.write(row, col, value.name or '')
-                elif field_name == 'vehicle_id':
-                    sheet.write(row, col, value.display_name or '')
                 elif field_name in monetary_fields:
                     sheet.write_number(row, col, value or 0.0, money_format)
                 elif isinstance(value, (int, float)):
